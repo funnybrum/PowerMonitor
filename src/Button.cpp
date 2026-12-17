@@ -11,12 +11,11 @@ void Button::begin() {
 void Button::loop() {
     if (_clickCount > 0 && millis() - _lastClick > 500) {
         if (_clickCount == 1) {
-            led.blink();
+            relay.on(0);
         } else {
-            led.blink2();
+            relay.off();
         }
-        // Custom actions can be taken based on the number of clicks. For now - just one action.
-        wifi.connect();
+        // wifi.connect();
         _clickCount = 0;
     }
 }
