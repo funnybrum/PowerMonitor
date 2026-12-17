@@ -5,6 +5,17 @@ Custom firmware for the following smart plugs:
  * Sonoff Pow R2 (with CSE7789B)
  * Koogeek P1EU (same as BlitzWolf BW-SHP2)
 
+## Note
+
+Dedicated branch for an AC. The AC is used rarely and when outside temperautre is below
+ 2C it turns on a pan heater. That pan heater consumes ~1.7kWh per day even if the AC stays off.
+ The power monitor has dedicated shut down timer that monitors the AC consumption. If it stays in
+ the predefined range of ~70W for more than an hour - the AC gets turned off.
+
+ The relay is not most suitable for that purpose, but hopefully the AC has an inrush current
+ limiting. The AC is Gree Airy 18.
+
+
 ## Compiling
 
 The project requires additional lib that should be retrieved from another github repo. Execute the following commands to get this done (from the root project folder).

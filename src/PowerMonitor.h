@@ -9,6 +9,10 @@
 #define DEFAULT_RELAY_STATE on
 // #define DEFAULT_RELAY_STATE off
 
+#define AUTO_OFF_MIN_POWER_W 55.0f
+#define AUTO_OFF_MAX_POWER_W 80.0f
+#define AUTO_OFF_TIMEOUT_MS (3600UL * 1000)
+
 #include <ESP8266WiFi.h>
 #include <ESP8266WebServer.h>
 #include <ESP8266HTTPUpdateServer.h>
@@ -25,8 +29,8 @@
 #include "DataCollector.h"
 
 // #define SONOFF_POW_R2
-#define KOOGEEK_P1EU
-// #define KOOGEEK_P1EU_V23
+// #define KOOGEEK_P1EU
+#define KOOGEEK_P1EU_V23
 
 
 #ifdef SONOFF_POW_R2

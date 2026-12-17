@@ -1,4 +1,5 @@
 #include "PowerMonitor.h"
+#include "AutoOff.h"
 
 Logger logger = Logger(false);
 Settings settings = Settings();
@@ -10,6 +11,7 @@ PowerSensor powerSensor = PowerSensor();
 Relay relay = Relay();
 LED led = LED();
 Button button = Button();
+AutoOff autoOff = AutoOff();
 
 void setup()
 {
@@ -23,6 +25,7 @@ void setup()
     led.begin();
     relay.begin();
     button.begin();
+    autoOff.begin();
 
     wifi.connect();
 }
@@ -34,6 +37,7 @@ void loop() {
     webServer.loop();
 
     powerSensor.loop();
+    autoOff.loop();
     led.loop();
     relay.loop();
     button.loop();
